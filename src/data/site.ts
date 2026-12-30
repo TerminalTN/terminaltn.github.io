@@ -8,6 +8,10 @@ export const SITE = {
     github: 'https://github.com/TerminalTN',
     youtube: 'https://www.youtube.com/@TerminalTN',
     youtubeRagEp1: 'https://youtu.be/FlMJh3KRops',
+    youtubeHarness: 'https://youtu.be/Jcv5jXjKvq0',
+    colabHarness:
+      'https://colab.research.google.com/github/TerminalTN/terminaltn.github.io/blob/main/public/notebooks/harness_couffin_de_la_semaine.ipynb',
+    notebookHarnessDownload: '/notebooks/harness_couffin_de_la_semaine.ipynb',
     linkedin: 'https://www.linkedin.com/in/amine-brini/',
     radartn: 'https://radartn.pages.dev',
     fatouraRepo: 'https://github.com/TerminalTN/fatoura-vl-4b',

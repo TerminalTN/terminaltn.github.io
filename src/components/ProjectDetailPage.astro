@@ -97,32 +97,24 @@ const cleanBackticks = (str: string) => str.replaceAll('`', '');
       </div>
     </section>
 
-    {loc.benchmarks && (
+    {loc.benchmarkImage && (
       <section class="detail-block">
         <h2>{t.detail.benchmarksTitle}</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                {loc.benchmarks.headers.map((header) => (
-                  <th>{header}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {loc.benchmarks.rows.map((row) => (
-                <tr>
-                  {row.map((cell, idx) => (
-                    <td class={idx > 0 ? 'num' : undefined}>{cell}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p class="detail-prose" style="margin-top: 0.7rem; font-size: 0.84rem;">
-          {cleanBackticks(t.detail.benchmarksNote)}
-        </p>
+        <figure class="benchmark-figure">
+          <a href={loc.benchmarkImage.src} target="_blank" rel="noopener noreferrer">
+            <img
+              src={loc.benchmarkImage.src}
+              alt={loc.benchmarkImage.alt}
+              loading="lazy"
+            />
+          </a>
+          <figcaption class="benchmark-caption">
+            <span>{loc.benchmarkImage.caption}</span>
+            <a href={loc.benchmarkImage.src} target="_blank" rel="noopener noreferrer" class="text-link">
+              {t.detail.viewFullImage} <span aria-hidden="true">↗</span>
+            </a>
+          </figcaption>
+        </figure>
       </section>
     )}
 
@@ -138,17 +130,22 @@ const cleanBackticks = (str: string) => str.replaceAll('`', '');
       </section>
     )}
 
-    <section class="detail-block">
-      <h2>{t.detail.roadmapTitle}</h2>
-      <ul class="roadmap-list">
-        {loc.roadmap.map((item) => (
-          <li>
-            <span class="roadmap-bullet" aria-hidden="true">→</span>
-            <span>{cleanBackticks(item)}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    {loc.changelog && loc.changelog.length > 0 && (
+      <section class="detail-block">
+        <h2>{t.detail.changelogTitle}</h2>
+        <ol class="changelog-list">
+          {loc.changelog.map((entry) => (
+            <li class="changelog-item">
+              <div class="changelog-meta">
+                <span class="changelog-version">{entry.version}</span>
+                <time class="changelog-date" datetime={entry.date}>{entry.date}</time>
+              </div>
+              <p class="changelog-summary">{entry.summary}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
 
     <section class="detail-block">
       <h2>{t.detail.otherTitle}</h2>

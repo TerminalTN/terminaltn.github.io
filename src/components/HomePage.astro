@@ -64,67 +64,84 @@ const t = I18N[lang];
     </div>
   </section>
 
-  <!-- Engineering Principles -->
-  <section id="approach" class="section section-alt">
+  <!-- Focus Areas -->
+  <section id="focus" class="section section-alt">
     <div class="container">
       <div class="section-head">
-        <span class="section-kicker">{t.approach.kicker}</span>
-        <h2 class="section-title">{t.approach.title}</h2>
-        <p class="section-desc">{t.approach.description}</p>
+        <span class="section-kicker">{t.focus.kicker}</span>
+        <h2 class="section-title">{t.focus.title}</h2>
+        <p class="section-desc">{t.focus.description}</p>
       </div>
 
       <div class="pillars-grid">
-        {t.approach.pillars.map((pillar) => (
+        {t.focus.items.map((item) => (
           <div class="pillar-card">
-            <span class="pillar-index">{pillar.index}</span>
-            <h3>{pillar.title}</h3>
-            <p>{pillar.description.replaceAll('`', '')}</p>
+            <span class="pillar-index">{item.index}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- YouTube Spotlight -->
+  <!-- YouTube Videos & Notebooks -->
   <section id="youtube" class="section">
     <div class="container">
-      <div class="spotlight-card">
-        <div>
+      <div class="section-head-row">
+        <div class="section-head" style="margin-bottom: 0;">
           <span class="section-kicker">{t.youtube.kicker}</span>
-          <h2 class="section-title" style="margin-top: 0.45rem;">{t.youtube.title}</h2>
-          <p class="section-desc" style="margin-top: 0.65rem;">{t.youtube.description}</p>
-          <div class="hero-actions" style="margin-top: 1.4rem;">
-            <a
-              href={SITE.links.youtubeRagEp1}
-              class="btn btn-primary btn-sm"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.youtube.watchEpisode} <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              href={SITE.links.youtube}
-              class="btn btn-secondary btn-sm"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.youtube.watchChannel} <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <h2 class="section-title">{t.youtube.title}</h2>
+          <p class="section-desc">{t.youtube.description}</p>
         </div>
-
         <a
-          href={SITE.links.youtubeRagEp1}
-          class="spotlight-preview"
+          href={SITE.links.youtube}
+          class="btn btn-secondary btn-sm"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span class="spotlight-play">▶ {t.youtube.episodeBadge}</span>
-          <div>
-            <div class="spotlight-preview-title">{t.youtube.episodeTitle}</div>
-            <div class="spotlight-preview-sub" style="margin-top: 0.5rem;">{t.youtube.episodeMeta}</div>
-          </div>
+          {t.youtube.watchChannel} <span aria-hidden="true">↗</span>
         </a>
+      </div>
+
+      <div class="videos-grid">
+        {t.youtube.videos.map((video) => (
+          <article class="video-card">
+            <a
+              href={video.youtubeUrl}
+              class="spotlight-preview"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="spotlight-play">▶ {video.badge}</span>
+              <div>
+                <div class="spotlight-preview-title">{video.title}</div>
+                <div class="spotlight-preview-sub" style="margin-top: 0.45rem;">{video.meta}</div>
+              </div>
+            </a>
+
+            <p class="video-card-desc">{video.description}</p>
+
+            <div class="video-card-actions">
+              <a
+                href={video.youtubeUrl}
+                class="btn btn-primary btn-sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.youtube.watchVideo} <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href={video.secondaryHref}
+                class="btn btn-secondary btn-sm"
+                target={video.secondaryExternal ? '_blank' : undefined}
+                rel={video.secondaryExternal ? 'noopener noreferrer' : undefined}
+              >
+                {video.secondaryLabel} <span aria-hidden="true">{video.secondaryExternal ? '↗' : '→'}</span>
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>

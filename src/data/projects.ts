@@ -13,9 +13,16 @@ export interface ProjectFeature {
   description: string;
 }
 
-export interface BenchmarkTable {
-  headers: string[];
-  rows: string[][];
+export interface BenchmarkImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  summary: string;
 }
 
 export interface ProjectCTA {
@@ -34,7 +41,7 @@ export interface ProjectLocale {
   cardMetrics: ProjectMetric[];
   detailStats: ProjectMetric[];
   features: ProjectFeature[];
-  benchmarks?: BenchmarkTable;
+  benchmarkImage?: BenchmarkImage;
   callout?: {
     title: string;
     body: string;
@@ -43,7 +50,7 @@ export interface ProjectLocale {
     label: string;
     code: string;
   };
-  roadmap: string[];
+  changelog?: ChangelogEntry[];
   primaryLinkLabel: string;
   ctas: ProjectCTA[];
 }
@@ -60,7 +67,7 @@ export const PROJECTS: ProjectData[] = [
   {
     slug: 'radartn',
     badgeTone: 'emerald',
-    tags: ['Python', 'Cloudflare Pages', 'SQLite', 'Ethical Crawl'],
+    tags: ['Tunisia', 'Cloudflare Pages', 'Static Web', 'Free'],
     primaryExternalUrl: SITE.links.radartn,
     locales: {
       fr: {
@@ -70,45 +77,58 @@ export const PROJECTS: ProjectData[] = [
         tagline:
           'Veille quotidienne gratuite des Stages PFE, Stages d’été, CIVP et Jobs Junior (0–2 ans) partout en Tunisie.',
         summary:
-          'RadarTN agrège chaque matin les nouvelles offres issues de 8 sources éthiques dans les 24 gouvernorats tunisiens, avec déduplication à 3 niveaux, filtres partageables et suivi local sans compte.',
+          'RadarTN rassemble chaque matin les nouvelles opportunités de stages et postes juniors dans les 24 gouvernorats tunisiens, avec recherche instantanée, filtres partageables et suivi local sans compte.',
         overview:
-          'Les jeunes diplômés et étudiants tunisiens perdent des heures à parcourir des portails hétérogènes, pollués par des doublons ou des offres senior mal étiquetées. RadarTN automatise une collecte respectueuse de robots.txt et sans contournement anti-bot, puis publie un index statique ultra-rapide sur Cloudflare Pages.',
+          'Les jeunes diplômés et étudiants tunisiens perdent du temps à consulter des offres dispersées et parfois mal ciblées. RadarTN centralise les opportunités pertinentes pour les profils 0–2 ans et les publie sur une interface statique ultra-rapide hébergée sur Cloudflare Pages.',
         cardMetrics: [
-          { value: '8', label: 'sources actives' },
           { value: '24', label: 'gouvernorats + Remote' },
+          { value: '08:00', label: 'MAJ quotidienne' },
         ],
         detailStats: [
-          { value: '8', label: 'connecteurs éthiques actifs' },
-          { value: '24', label: 'gouvernorats + Remote' },
           { value: '08:00', label: 'mise à jour quotidienne (Tunis)' },
+          { value: '24', label: 'gouvernorats + Remote' },
           { value: '0–2 ans', label: 'PFE, Été, CIVP & Juniors' },
+          { value: '0 DT', label: 'gratuit et sans compte' },
         ],
         features: [
           {
-            title: 'Portails nationaux & carrières directes',
+            title: 'Stages PFE, Été, CIVP & Juniors',
             description:
-              'Tanitjobs, Keejob, TunisieTravail, Mantu/Amaris, Sagemcom Tunisie, Vermeg, SmartRecruiters (Devoteam, Sopra Steria, Talan, Alten, Ubisoft, Value, Edifis Group, Everience, Smart Capital) et BambooHR (Cognira).',
+              'Offres ciblées pour étudiants et profils 0–2 ans, tous domaines confondus en Tunisie.',
           },
           {
-            title: 'Collecte éthique & transparente',
+            title: 'Recherche & filtres partageables',
             description:
-              'Respect strict de `robots.txt`, temporisation polie entre requêtes et zéro contournement anti-bot ou CAPTCHA. Seules les métadonnées factuelles avec lien direct officiel sont exposées.',
+              'Filtrage instantané par contrat, domaine, gouvernorat ou mode hybride/remote avec liens partageables dans l’URL.',
           },
           {
-            title: 'Déduplication & cycle de vie',
+            title: 'Suivi local sans compte',
             description:
-              'Déduplication à 3 niveaux (URL, identifiant source, empreinte entreprise/gouvernorat/titre), détection des offres fermées et expiration automatique.',
+              'Favoris et suivi « Postulé » conservés localement dans le navigateur (localStorage), sans inscription.',
           },
           {
-            title: 'Expérience candidat sans compte',
+            title: 'Interface rapide & thème Clair/Sombre',
             description:
-              'Recherche instantanée, filtres partageables dans l’URL, favoris et suivi « Postulé » stockés localement dans le navigateur (`localStorage`), thème clair/sombre.',
+              'Navigation légère en un coup d’œil et accès direct à chaque offre originale.',
           },
         ],
-        roadmap: [
-          'Ajout de nouvelles pages carrières directes vérifiées et indexation saisonnière des PFE Books.',
-          'Matcher CV / ATS prévu en V2 via Cloudflare Pages Functions (analyse temporaire en mémoire, sans stockage).',
-          'Détection dédiée des offres Remote International et Étranger avec visa ouvertes depuis la Tunisie.',
+        changelog: [
+          {
+            version: 'v1.0.2',
+            date: '2026-12-29',
+            summary: 'Automatisation quotidienne chaque matin à 08h00 (heure de Tunis).',
+          },
+          {
+            version: 'v1.0.1',
+            date: '2026-12-28',
+            summary: 'Mise en production sur Cloudflare Pages (radartn.pages.dev) et ajustements d’interface.',
+          },
+          {
+            version: 'v1.0.0',
+            date: '2026-12-28',
+            summary:
+              'Lancement initial de RadarTN : recherche instantanée, filtres partageables, favoris & suivi local, mode clair/sombre.',
+          },
         ],
         primaryLinkLabel: 'Ouvrir RadarTN',
         ctas: [
@@ -123,45 +143,58 @@ export const PROJECTS: ProjectData[] = [
         tagline:
           'Free daily watch for PFE internships, summer internships, CIVP, and junior roles (0–2 yrs) across Tunisia.',
         summary:
-          'RadarTN collects fresh listings every morning from 8 ethical sources across all 24 Tunisian governorates, with 3-level deduplication, shareable filter URLs, and account-free local tracking.',
+          'RadarTN gathers fresh internship and junior opportunities every morning across all 24 Tunisian governorates, with instant search, shareable filter URLs, and account-free local tracking.',
         overview:
-          'Students and junior graduates in Tunisia waste hours jumping across fragmented job boards filled with duplicates and mislabeled senior roles. RadarTN automates a polite, robots.txt-compliant collection pipeline with zero anti-bot bypass and publishes a fast static directory on Cloudflare Pages.',
+          'Students and junior graduates in Tunisia lose time checking scattered job listings that are often hard to filter by level. RadarTN brings relevant 0–2 year opportunities together on a fast static web app hosted on Cloudflare Pages.',
         cardMetrics: [
-          { value: '8', label: 'active sources' },
           { value: '24', label: 'governorates + Remote' },
+          { value: '08:00', label: 'daily refresh' },
         ],
         detailStats: [
-          { value: '8', label: 'active ethical connectors' },
-          { value: '24', label: 'governorates + Remote' },
           { value: '08:00', label: 'daily refresh (Tunis)' },
+          { value: '24', label: 'governorates + Remote' },
           { value: '0–2 yrs', label: 'PFE, Summer, CIVP & Juniors' },
+          { value: 'Free', label: 'no account required' },
         ],
         features: [
           {
-            title: 'National boards & direct career sites',
+            title: 'PFE, Summer, CIVP & Junior roles',
             description:
-              'Tanitjobs, Keejob, TunisieTravail, Mantu/Amaris, Sagemcom Tunisie, Vermeg, SmartRecruiters ESNs (Devoteam, Sopra Steria, Talan, Alten, Ubisoft, Value, Edifis Group, Everience, Smart Capital), and BambooHR (Cognira).',
+              'Focused listings for students and 0–2 year profiles across all fields in Tunisia.',
           },
           {
-            title: 'Ethical & transparent crawling',
+            title: 'Instant search & shareable filters',
             description:
-              'Strict `robots.txt` compliance, polite delays between requests, and zero anti-bot or CAPTCHA bypass. Only factual metadata and direct links to original postings are displayed.',
+              'Filter by contract type, field, governorate, or hybrid/remote mode with shareable URL parameters.',
           },
           {
-            title: 'Deduplication & lifecycle tracking',
+            title: 'Account-free local tracking',
             description:
-              'Three-level deduplication (URL, source ID, company/governorate/title fingerprint), closed-listing detection, and automatic expiration.',
+              'Favorites and Applied tracking stay locally in your browser (localStorage) with no sign-up.',
           },
           {
-            title: 'Account-free candidate workflow',
+            title: 'Fast UI & Light/Dark mode',
             description:
-              'Instant search, shareable URL filters, local Favorites and Applied tracking in `localStorage`, and dark/light theme support.',
+              'Clean, scannable layout with direct links straight to every original listing.',
           },
         ],
-        roadmap: [
-          'Additional verified direct career portals and seasonal PFE Books indexing.',
-          'V2 CV / ATS matcher powered by Cloudflare Pages Functions (ephemeral in-memory analysis, zero storage).',
-          'Dedicated Remote International and Visa-sponsored listings open to candidates in Tunisia.',
+        changelog: [
+          {
+            version: 'v1.0.2',
+            date: '2026-12-29',
+            summary: 'Automated daily refresh every morning at 08:00 (Tunis time).',
+          },
+          {
+            version: 'v1.0.1',
+            date: '2026-12-28',
+            summary: 'Production deployment on Cloudflare Pages (radartn.pages.dev) and UI refinements.',
+          },
+          {
+            version: 'v1.0.0',
+            date: '2026-12-28',
+            summary:
+              'Initial RadarTN launch: instant search, shareable URL filters, local favorites & applied tracking, light/dark mode.',
+          },
         ],
         primaryLinkLabel: 'Open RadarTN',
         ctas: [
@@ -184,9 +217,9 @@ export const PROJECTS: ProjectData[] = [
         tagline:
           'Extraction JSON 100 % locale de factures tunisiennes en millimes exacts (TND) avec DuckDB et contrôle Modulo 23.',
         summary:
-          'Un modèle vision-langage compact (4B paramètres basé sur Qwen/Qwen3.5-4B) couplé à un schéma strict Pydantic v2 (`InvoiceTN`), au contrôle fiscal tunisien (FODEC 1 %, TVA, timbre, clé Modulo 23) et à DuckDB embarqué.',
+          'Un modèle vision-langage compact (4B paramètres basé sur Qwen/Qwen3.5-4B) couplé à un schéma strict Pydantic v2 (InvoiceTN), au contrôle fiscal tunisien (FODEC 1 %, TVA, timbre, clé Modulo 23) et à DuckDB embarqué.',
         overview:
-          'Les factures tunisiennes mêlent français, arabe RTL, photos dégradées, carnets manuscrits et règles fiscales spécifiques (FODEC en cascade, droit de timbre, Matricule Fiscal Modulo 23). Fatoura-VL-4B exécute l’extraction entièrement en local via `llama-server`, sans envoyer de données financières vers des API externes.',
+          'Les factures tunisiennes mêlent français, arabe RTL, photos dégradées, carnets manuscrits et règles fiscales spécifiques (FODEC en cascade, droit de timbre, Matricule Fiscal Modulo 23). Fatoura-VL-4B exécute l’extraction entièrement en local via llama-server, sans envoyer de données financières vers des API externes.',
         cardMetrics: [
           { value: '100 %', label: 'JSON valide (aveugle)' },
           { value: '2,6 Go', label: 'Q4_K_M CPU-first' },
@@ -199,37 +232,34 @@ export const PROJECTS: ProjectData[] = [
         ],
         features: [
           {
-            title: 'Schéma `InvoiceTN` & Matricule Fiscal Modulo 23',
+            title: 'Schéma InvoiceTN & Matricule Fiscal Modulo 23',
             description:
               'Validation stricte Pydantic v2 sans recalcul caché : le modèle recopie ce qui est imprimé/écrit. Normalisation et contrôle clé Modulo 23, y compris les variantes RTL inversées.',
           },
           {
             title: 'Arithmétique fiscale en millimes exacts',
             description:
-              'Zéro float : tout est traité en entiers millimes ou `Decimal("0.001")` avec cascade FODEC 1 % → TVA (0 %, 7 %, 13 %, 19 %) → droit de timbre fiscal.',
+              'Zéro float : tout est traité en entiers millimes ou Decimal("0.001") avec cascade FODEC 1 % → TVA (0 %, 7 %, 13 %, 19 %) → droit de timbre fiscal.',
           },
           {
             title: 'Mode rapide CPU & Self-Cascade',
             description:
-              'Exécution locale via `llama-server` (`Q4_K_M` CPU-first ou `Q8_0` GPU). Mode rapide sans détail `lines[]` environ 2× plus rapide, et relecture conditionnelle sur anomalie.',
+              'Exécution locale via llama-server (Q4_K_M CPU-first ou Q8_0 GPU). Mode rapide sans détail lines[] environ 2× plus rapide, et relecture conditionnelle sur anomalie.',
           },
           {
             title: 'Stockage analytique DuckDB embarqué',
             description:
-              'Base locale unique `data/invoices.duckdb` (`DECIMAL(12,3)`), clé composite `(file_hash, model_version)` et commandes CLI d’audit (`by-supplier-month`, `anomalies`, `compare-models`).',
+              'Base locale unique data/invoices.duckdb (DECIMAL(12,3)), clé composite (file_hash, model_version) et commandes CLI d’audit (by-supplier-month, anomalies, compare-models).',
           },
         ],
         callout: {
           title: 'Démo interactive — Bientôt disponible (Gradio / ZeroGPU)',
           body: 'Une interface web de démonstration publique gratuite (Hugging Face Spaces Gradio / ZeroGPU) est prévue prochainement pour tester Fatoura-VL-4B directement depuis le navigateur.',
         },
-        benchmarks: {
-          headers: ['Suite d’évaluation (v0.4)', 'JSON Valid', 'Sil. Crit. (TTC)', 'invoice_number', 'total_tva', 'total_ttc'],
-          rows: [
-            ['Aveugle CPU Q4_K_M (n=86)', '100,0 %', '1,2 %', '81,2 %', '—', '80,0 % (84,5 % droites)'],
-            ['PME (n=43)', '100,0 %', '0,0 %', '94,7 %', '94,7 %', '84,2 %'],
-            ['Opérateurs (n=7)', '100,0 %', '0,0 %', '100,0 %', '100,0 %', '100,0 %'],
-          ],
+        benchmarkImage: {
+          src: '/images/fatoura-v0.4-benchmarks.jpg',
+          alt: 'Tableau comparatif Fatoura-VL-4B v0.2 à v0.4 sur 86 documents tunisiens testés en aveugle',
+          caption: 'Progression mesurée en aveugle sur 86 documents tunisiens (v0.2 → v0.4).',
         },
         quickstart: {
           label: 'bash · llama-server (CPU Q4_K_M)',
@@ -242,10 +272,31 @@ export const PROJECTS: ProjectData[] = [
   --chat-template-kwargs '{"enable_thinking": false}' \\
   -c 6144`,
         },
-        roadmap: [
-          'Déploiement d’une démo publique gratuite sur Hugging Face Spaces (Gradio / ZeroGPU).',
-          'Amélioration continue de la précision sur `supplier_mf` et les factures manuscrites/pivotées.',
-          'Mode compagnon web local pilotant le `llama-server` de l’utilisateur sans quitter sa machine.',
+        changelog: [
+          {
+            version: 'v0.4',
+            date: '2026-12-28',
+            summary:
+              'Mode rapide CPU (--fast), redressement d’orientation automatique des scans, Self-Cascade compacté, validation clé Modulo 23 du Matricule Fiscal et publication GGUF v0.4 sur Hugging Face.',
+          },
+          {
+            version: 'v0.3',
+            date: '2026-12',
+            summary:
+              '100 % JSON valide en évaluation aveugle et amélioration de l’extraction supplier_mf et total_ht_net.',
+          },
+          {
+            version: 'v0.2',
+            date: '2026-12-09',
+            summary:
+              'Extraction JSON locale (InvoiceTN), arithmétique en millimes exacts (DECIMAL(12,3)), base DuckDB embarquée et licence Apache 2.0.',
+          },
+          {
+            version: 'v0.1',
+            date: '2026-12',
+            summary:
+              'Première version fine-tunée de Fatoura-VL-4B publiée en format GGUF sur Hugging Face.',
+          },
         ],
         primaryLinkLabel: 'GitHub',
         ctas: [
@@ -260,9 +311,9 @@ export const PROJECTS: ProjectData[] = [
         tagline:
           '100% local JSON extraction for Tunisian invoices in exact millimes (TND) with DuckDB and Modulo 23 checks.',
         summary:
-          'A compact 4B vision-language model (fine-tuned from Qwen/Qwen3.5-4B) paired with a strict Pydantic v2 schema (`InvoiceTN`), Tunisian tax rules (1% FODEC, VAT, stamp duty, Modulo 23), and embedded DuckDB.',
+          'A compact 4B vision-language model (fine-tuned from Qwen/Qwen3.5-4B) paired with a strict Pydantic v2 schema (InvoiceTN), Tunisian tax rules (1% FODEC, VAT, stamp duty, Modulo 23), and embedded DuckDB.',
         overview:
-          'Tunisian invoices mix French, RTL Arabic, noisy photos, handwritten pads, and specific fiscal rules (FODEC cascade, stamp duty, Modulo 23 tax ID). Fatoura-VL-4B runs completely locally through `llama-server` so sensitive financial documents never leave your machine.',
+          'Tunisian invoices mix French, RTL Arabic, noisy photos, handwritten pads, and specific fiscal rules (FODEC cascade, stamp duty, Modulo 23 tax ID). Fatoura-VL-4B runs completely locally through llama-server so sensitive financial documents never leave your machine.',
         cardMetrics: [
           { value: '100%', label: 'valid JSON (blind)' },
           { value: '2.6 GB', label: 'Q4_K_M CPU-first' },
@@ -275,37 +326,34 @@ export const PROJECTS: ProjectData[] = [
         ],
         features: [
           {
-            title: '`InvoiceTN` schema & Modulo 23 Tax ID check',
+            title: 'InvoiceTN schema & Modulo 23 Tax ID check',
             description:
               'Strict Pydantic v2 extraction without hidden recalculations: the model transcribes what is printed or written. Includes Modulo 23 check-key validation with RTL variant normalization.',
           },
           {
             title: 'Exact millime tax arithmetic',
             description:
-              'Zero floats: amounts use integer millimes or `Decimal("0.001")` covering the 1% FODEC → VAT (0%, 7%, 13%, 19%) → stamp duty cascade.',
+              'Zero floats: amounts use integer millimes or Decimal("0.001") covering the 1% FODEC → VAT (0%, 7%, 13%, 19%) → stamp duty cascade.',
           },
           {
             title: 'Fast CPU mode & Self-Cascade',
             description:
-              'Runs locally via `llama-server` (`Q4_K_M` CPU-first or `Q8_0` GPU). Fast mode skips `lines[]` for ~2× speed on CPU, with conditional anomaly re-check.',
+              'Runs locally via llama-server (Q4_K_M CPU-first or Q8_0 GPU). Fast mode skips lines[] for ~2× speed on CPU, with conditional anomaly re-check.',
           },
           {
             title: 'Embedded DuckDB analytics',
             description:
-              'Single local `data/invoices.duckdb` file (`DECIMAL(12,3)`), composite `(file_hash, model_version)` key, and CLI audit queries (`by-supplier-month`, `anomalies`, `compare-models`).',
+              'Single local data/invoices.duckdb file (DECIMAL(12,3)), composite (file_hash, model_version) key, and CLI audit queries (by-supplier-month, anomalies, compare-models).',
           },
         ],
         callout: {
           title: 'Interactive Demo — Coming Soon (Gradio / ZeroGPU)',
           body: 'A free public web demo hosted on Hugging Face Spaces (Gradio / ZeroGPU) is planned so visitors can test Fatoura-VL-4B directly in the browser.',
         },
-        benchmarks: {
-          headers: ['Evaluation Suite (v0.4)', 'JSON Valid', 'Sil. Crit. (TTC)', 'invoice_number', 'total_tva', 'total_ttc'],
-          rows: [
-            ['Blind CPU Q4_K_M (n=86)', '100.0%', '1.2%', '81.2%', '—', '80.0% (84.5% upright)'],
-            ['SMB / PME (n=43)', '100.0%', '0.0%', '94.7%', '94.7%', '84.2%'],
-            ['Operators (n=7)', '100.0%', '0.0%', '100.0%', '100.0%', '100.0%'],
-          ],
+        benchmarkImage: {
+          src: '/images/fatoura-v0.4-benchmarks.jpg',
+          alt: 'Fatoura-VL-4B v0.2 to v0.4 benchmark comparison table on 86 blind Tunisian documents',
+          caption: 'Blind evaluation progression across 86 Tunisian documents (v0.2 → v0.4).',
         },
         quickstart: {
           label: 'bash · llama-server (CPU Q4_K_M)',
@@ -318,10 +366,31 @@ export const PROJECTS: ProjectData[] = [
   --chat-template-kwargs '{"enable_thinking": false}' \\
   -c 6144`,
         },
-        roadmap: [
-          'Launch a free public demo on Hugging Face Spaces (Gradio / ZeroGPU).',
-          'Keep improving `supplier_mf` accuracy and rotated/handwritten invoice robustness.',
-          'Optional local web UI talking directly to the user’s own `llama-server`.',
+        changelog: [
+          {
+            version: 'v0.4',
+            date: '2026-12-28',
+            summary:
+              'Fast CPU mode (--fast), automatic scan orientation correction, compacted Self-Cascade prompt, Modulo 23 Tax ID check, and GGUF v0.4 release on Hugging Face.',
+          },
+          {
+            version: 'v0.3',
+            date: '2026-12',
+            summary:
+              '100% valid JSON on blind evaluation plus improved supplier_mf and total_ht_net extraction.',
+          },
+          {
+            version: 'v0.2',
+            date: '2026-12-09',
+            summary:
+              'Local JSON extraction (InvoiceTN), exact millime arithmetic (DECIMAL(12,3)), embedded DuckDB, and Apache 2.0 license.',
+          },
+          {
+            version: 'v0.1',
+            date: '2026-12',
+            summary:
+              'First fine-tuned Fatoura-VL-4B release published in GGUF format on Hugging Face.',
+          },
         ],
         primaryLinkLabel: 'GitHub',
         ctas: [
@@ -361,12 +430,12 @@ export const PROJECTS: ProjectData[] = [
           {
             title: 'Ingestion locale DuckDB & relations',
             description:
-              'Chargement des CSV AdventureWorks dans `data/adventureworks.duckdb` et extraction des clés primaires/étrangères vers `docs/relationships.yaml`.',
+              'Chargement des CSV AdventureWorks dans data/adventureworks.duckdb et extraction des clés primaires/étrangères vers docs/relationships.yaml.',
           },
           {
             title: 'Documentation automatique en 2 passes',
             description:
-              'Passe 1 : métadonnées SQL (`DESCRIBE`, `SUMMARIZE` : types, `% null`, min/max/avg/median). Passe 2 : enrichissement sémantique Markdown par LLM local.',
+              'Passe 1 : métadonnées SQL (DESCRIBE, SUMMARIZE : types, % null, min/max/avg/median). Passe 2 : enrichissement sémantique Markdown par LLM local.',
           },
           {
             title: 'Récupération lexicale Okapi BM25',
@@ -384,10 +453,6 @@ export const PROJECTS: ProjectData[] = [
           code: `git clone https://github.com/TerminalTN/rag-bm25-md.git
 cd rag-bm25-md`,
         },
-        roadmap: [
-          'Comparaison de cette baseline BM25 face à la recherche hybride et aux embeddings denses dans les épisodes suivants.',
-          'Possibilité d’ajouter un bac à sable BM25 interactif directement dans le navigateur sur ce QG.',
-        ],
         primaryLinkLabel: 'GitHub',
         ctas: [
           { label: 'Regarder la Vidéo 1 (YouTube)', href: SITE.links.youtubeRagEp1, variant: 'primary' },
@@ -418,12 +483,12 @@ cd rag-bm25-md`,
           {
             title: 'Local DuckDB ingestion & relations',
             description:
-              'Loads AdventureWorks CSVs into `data/adventureworks.duckdb` and captures primary/foreign keys inside `docs/relationships.yaml`.',
+              'Loads AdventureWorks CSVs into data/adventureworks.duckdb and captures primary/foreign keys inside docs/relationships.yaml.',
           },
           {
             title: '2-pass automated documentation',
             description:
-              'Pass 1 gathers SQL profiling stats (`DESCRIBE`, `SUMMARIZE`: types, null %, min/max/avg/median). Pass 2 enriches each Markdown card with a local LLM.',
+              'Pass 1 gathers SQL profiling stats (DESCRIBE, SUMMARIZE: types, null %, min/max/avg/median). Pass 2 enriches each Markdown card with a local LLM.',
           },
           {
             title: 'Transparent Okapi BM25 retrieval',
@@ -441,10 +506,6 @@ cd rag-bm25-md`,
           code: `git clone https://github.com/TerminalTN/rag-bm25-md.git
 cd rag-bm25-md`,
         },
-        roadmap: [
-          'Benchmark this BM25 baseline against hybrid search and dense embeddings in follow-up episodes.',
-          'Potential client-side BM25 playground directly on this HQ site.',
-        ],
         primaryLinkLabel: 'GitHub',
         ctas: [
           { label: 'Watch Episode 1 (YouTube)', href: SITE.links.youtubeRagEp1, variant: 'primary' },

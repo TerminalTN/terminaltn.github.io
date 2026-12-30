@@ -1,9 +1,20 @@
 import type { Lang } from './site';
 
-export interface Pillar {
+export interface FocusItem {
   index: string;
   title: string;
   description: string;
+}
+
+export interface VideoEntry {
+  badge: string;
+  title: string;
+  description: string;
+  meta: string;
+  youtubeUrl: string;
+  secondaryLabel: string;
+  secondaryHref: string;
+  secondaryExternal: boolean;
 }
 
 export interface Translation {
@@ -11,7 +22,7 @@ export interface Translation {
   metaDescription: string;
   nav: {
     projects: string;
-    approach: string;
+    focus: string;
     youtube: string;
     about: string;
     toggleTheme: string;
@@ -35,21 +46,19 @@ export interface Translation {
     description: string;
     detailsLabel: string;
   };
-  approach: {
+  focus: {
     kicker: string;
     title: string;
     description: string;
-    pillars: Pillar[];
+    items: FocusItem[];
   };
   youtube: {
     kicker: string;
     title: string;
     description: string;
     watchChannel: string;
-    watchEpisode: string;
-    episodeBadge: string;
-    episodeTitle: string;
-    episodeMeta: string;
+    watchVideo: string;
+    videos: VideoEntry[];
   };
   about: {
     kicker: string;
@@ -66,9 +75,9 @@ export interface Translation {
     overviewTitle: string;
     featuresTitle: string;
     benchmarksTitle: string;
-    benchmarksNote: string;
+    viewFullImage: string;
     quickstartTitle: string;
-    roadmapTitle: string;
+    changelogTitle: string;
     otherTitle: string;
     copy: string;
     copied: string;
@@ -83,10 +92,10 @@ export const I18N: Record<Lang, Translation> = {
   fr: {
     metaTitle: 'TerminalTN — IA locale, ingénierie appliquée & outils open-source',
     metaDescription:
-      'QG officiel de TerminalTN : RadarTN (veille Stages PFE, CIVP & Juniors en Tunisie), Fatoura-VL-4B (extraction locale de factures tunisiennes) et série YouTube RAG / LLM.',
+      'QG officiel de TerminalTN : RadarTN (veille Stages PFE, CIVP & Juniors en Tunisie), Fatoura-VL-4B (extraction locale de factures tunisiennes) et vidéos techniques YouTube.',
     nav: {
       projects: 'Projets',
-      approach: 'Approche',
+      focus: 'Domaines',
       youtube: 'YouTube',
       about: 'À propos',
       toggleTheme: 'Changer de thème',
@@ -111,42 +120,64 @@ export const I18N: Record<Lang, Translation> = {
         'Chaque projet répond à un besoin concret : accès aux opportunités junior en Tunisie, extraction comptable souveraine en TND et architecture RAG pragmatique.',
       detailsLabel: 'Voir la fiche',
     },
-    approach: {
-      kicker: 'Principes',
-      title: 'Comment TerminalTN construit',
+    focus: {
+      kicker: 'Domaines',
+      title: 'Ce que propose TerminalTN',
       description:
-        'Peu de promesses marketing, beaucoup de mesure : des systèmes sobres, auditables et reproductibles sur du matériel courant.',
-      pillars: [
+        'Des projets indépendants entre outils pratiques, intelligence artificielle appliquée et partage technique.',
+      items: [
         {
           index: '01',
-          title: 'IA locale & frugale',
+          title: 'Outils pratiques',
           description:
-            'Modèles compacts quantifiés (GGUF `Q4_K_M` / `Q8_0`), DuckDB embarqué et pipelines statiques sans dépendance inutile à des API coûteuses.',
+            'Des applications web et utilitaires gratuits conçus pour être simples, rapides et directement exploitables au quotidien.',
         },
         {
           index: '02',
-          title: 'Précision métier',
+          title: 'IA appliquée',
           description:
-            'Arithmétique exacte en millimes (`DECIMAL(12,3)`), contrôle Modulo 23 du Matricule Fiscal et déduplication rigoureuse des offres d’emploi.',
+            'Des projets concrets autour des modèles, des agents et de la donnée, testés sur des cas réels.',
         },
         {
           index: '03',
-          title: 'Open-source & pédagogie',
+          title: 'Vidéos & partage',
           description:
-            'Code public reproductible, benchmarks honnêtes en aveugle et explications d’architecture détaillées en vidéo sur YouTube.',
+            'Des tutoriels techniques, notebooks et dépôts open-source pour documenter les architectures et retours d’expérience.',
         },
       ],
     },
     youtube: {
       kicker: 'Contenu technique',
-      title: 'Série & vidéos sur YouTube',
+      title: 'Vidéos & notebooks',
       description:
-        'Des deep dives orientés production : RAG sur schémas SQL massifs, LLM locaux, évaluation d’agents et architectures propres.',
+        'Des formats concrets orientés production : agents fiables en Python, RAG sur bases relationnelles et LLM locaux.',
       watchChannel: 'Voir @TerminalTN',
-      watchEpisode: 'Regarder la vidéo',
-      episodeBadge: 'ÉPISODE 01 · DUCKDB + OKAPI BM25',
-      episodeTitle: 'RAG sur Base Relationnelle : Documentation Automatique & BM25',
-      episodeMeta: '91 tables AdventureWorks · Qwen3-4B local · Code sur GitHub',
+      watchVideo: 'Regarder sur YouTube',
+      videos: [
+        {
+          badge: 'AGENT HARNESS · PYTHON · COLAB',
+          title: 'Agent Harness en Python : Rendre un LLM fiable à 100 %',
+          description:
+            'Les 5 couches d’un Agent Harness (État, Outils, Vérification 100 % code, Garde-fous, Orchestration) appliquées au couffin et aux recettes tunisiennes de la semaine.',
+          meta: 'Budget 38 TND/sem · 5 couches · Notebook Google Colab',
+          youtubeUrl: 'https://youtu.be/Jcv5jXjKvq0',
+          secondaryLabel: 'Ouvrir dans Colab',
+          secondaryHref:
+            'https://colab.research.google.com/github/TerminalTN/terminaltn.github.io/blob/main/public/notebooks/harness_couffin_de_la_semaine.ipynb',
+          secondaryExternal: true,
+        },
+        {
+          badge: 'RAG SQL · DUCKDB + OKAPI BM25',
+          title: 'RAG sur Base Relationnelle : Documentation Automatique & BM25',
+          description:
+            'Documentation automatique en 2 passes de 91 tables AdventureWorks en Markdown, puis sélection Top-5 via Okapi BM25 avant génération locale.',
+          meta: '91 tables · Qwen3-4B local · Code sur GitHub',
+          youtubeUrl: 'https://youtu.be/FlMJh3KRops',
+          secondaryLabel: 'Voir la fiche',
+          secondaryHref: '/projects/rag-bm25-md/',
+          secondaryExternal: false,
+        },
+      ],
     },
     about: {
       kicker: 'À propos',
@@ -165,9 +196,9 @@ export const I18N: Record<Lang, Translation> = {
       overviewTitle: 'Le problème & la réponse',
       featuresTitle: 'Architecture & capacités clés',
       benchmarksTitle: 'Résultats mesurés',
-      benchmarksNote: 'Chiffres issus des évaluations publiées dans le dépôt GitHub `TerminalTN/fatoura-vl-4b`.',
+      viewFullImage: 'Ouvrir en taille réelle',
       quickstartTitle: 'Démarrage rapide',
-      roadmapTitle: 'Pistes & suites prévues',
+      changelogTitle: 'Changelog',
       otherTitle: 'Autres projets TerminalTN',
       copy: 'Copier',
       copied: 'Copié',
@@ -180,10 +211,10 @@ export const I18N: Record<Lang, Translation> = {
   en: {
     metaTitle: 'TerminalTN — Local AI, Applied Engineering & Open-Source Tools',
     metaDescription:
-      'Official hub for TerminalTN: RadarTN (daily internship, CIVP & junior job watch in Tunisia), Fatoura-VL-4B (local Tunisian invoice extraction), and YouTube RAG/LLM engineering series.',
+      'Official hub for TerminalTN: RadarTN (daily internship, CIVP & junior job watch in Tunisia), Fatoura-VL-4B (local Tunisian invoice extraction), and YouTube engineering videos.',
     nav: {
       projects: 'Projects',
-      approach: 'Approach',
+      focus: 'Focus',
       youtube: 'YouTube',
       about: 'About',
       toggleTheme: 'Toggle theme',
@@ -208,42 +239,64 @@ export const I18N: Record<Lang, Translation> = {
         'Each project solves a real problem: surfacing junior opportunities in Tunisia, private invoice extraction in TND, and grounded RAG pipelines.',
       detailsLabel: 'Read details',
     },
-    approach: {
-      kicker: 'Principles',
-      title: 'How TerminalTN builds',
+    focus: {
+      kicker: 'Focus',
+      title: 'What TerminalTN builds',
       description:
-        'Less hype, more measurement: lean, auditable systems that reproduce reliably on everyday hardware.',
-      pillars: [
+        'Independent work spanning practical tools, applied AI engineering, and open technical content.',
+      items: [
         {
           index: '01',
-          title: 'Local-first & lean AI',
+          title: 'Practical tools',
           description:
-            'Compact quantized models (GGUF `Q4_K_M` / `Q8_0`), embedded DuckDB, and static pipelines without unnecessary external APIs.',
+            'Free web apps and utilities designed to stay fast, focused, and useful right away.',
         },
         {
           index: '02',
-          title: 'Domain precision',
+          title: 'Applied AI',
           description:
-            'Exact millime arithmetic (`DECIMAL(12,3)`), Tunisian Tax ID Modulo 23 checks, and rigorous multi-level job deduplication.',
+            'Hands-on projects around models, agents, and data pipelines validated on real-world scenarios.',
         },
         {
           index: '03',
-          title: 'Open engineering',
+          title: 'Videos & sharing',
           description:
-            'Reproducible open-source repositories, honest blind benchmarks, and architecture walkthroughs published on YouTube.',
+            'Technical walkthroughs, notebooks, and open-source repositories sharing architectures and lessons learned.',
         },
       ],
     },
     youtube: {
       kicker: 'Technical content',
-      title: 'Series & videos on YouTube',
+      title: 'Videos & notebooks',
       description:
-        'Production-minded deep dives on relational-database RAG, local LLMs, evaluation loops, and clean engineering.',
+        'Production-minded walkthroughs covering reliable Python agent harnesses, relational-database RAG, and local LLMs.',
       watchChannel: 'Visit @TerminalTN',
-      watchEpisode: 'Watch episode',
-      episodeBadge: 'EPISODE 01 · DUCKDB + OKAPI BM25',
-      episodeTitle: 'RAG on a Relational Database: Auto-Documentation & BM25',
-      episodeMeta: '91 AdventureWorks tables · Local Qwen3-4B · Code on GitHub',
+      watchVideo: 'Watch on YouTube',
+      videos: [
+        {
+          badge: 'AGENT HARNESS · PYTHON · COLAB',
+          title: 'Agent Harness in Python: Making an LLM 100% Reliable',
+          description:
+            'The 5 layers of an Agent Harness (State, Tools, 100% code Verification, Guardrails, Orchestration) applied to a weekly Tunisian grocery basket and recipes.',
+          meta: '38 TND/week budget · 5 layers · Google Colab notebook',
+          youtubeUrl: 'https://youtu.be/Jcv5jXjKvq0',
+          secondaryLabel: 'Open in Colab',
+          secondaryHref:
+            'https://colab.research.google.com/github/TerminalTN/terminaltn.github.io/blob/main/public/notebooks/harness_couffin_de_la_semaine.ipynb',
+          secondaryExternal: true,
+        },
+        {
+          badge: 'SQL RAG · DUCKDB + OKAPI BM25',
+          title: 'RAG on a Relational Database: Auto-Documentation & BM25',
+          description:
+            'Automated 2-pass Markdown documentation of 91 AdventureWorks tables, followed by Okapi BM25 Top-5 retrieval for a local LLM.',
+          meta: '91 tables · Local Qwen3-4B · Code on GitHub',
+          youtubeUrl: 'https://youtu.be/FlMJh3KRops',
+          secondaryLabel: 'Read details',
+          secondaryHref: '/en/projects/rag-bm25-md/',
+          secondaryExternal: false,
+        },
+      ],
     },
     about: {
       kicker: 'About',
@@ -262,9 +315,9 @@ export const I18N: Record<Lang, Translation> = {
       overviewTitle: 'Problem & approach',
       featuresTitle: 'Architecture & core capabilities',
       benchmarksTitle: 'Measured benchmarks',
-      benchmarksNote: 'Metrics reported from the evaluations published in `TerminalTN/fatoura-vl-4b`.',
+      viewFullImage: 'Open full resolution',
       quickstartTitle: 'Quickstart',
-      roadmapTitle: 'Next steps & roadmap',
+      changelogTitle: 'Changelog',
       otherTitle: 'Other TerminalTN projects',
       copy: 'Copy',
       copied: 'Copied',

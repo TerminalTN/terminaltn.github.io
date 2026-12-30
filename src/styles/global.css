@@ -879,6 +879,64 @@ code, pre, .mono {
   }
 }
 
+.section-head-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  margin-bottom: 2.1rem;
+}
+
+@media (min-width: 760px) {
+  .section-head-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.videos-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 820px) {
+  .videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.video-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.video-card-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.video-card-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
 .spotlight-preview {
   position: relative;
   display: flex;
@@ -886,7 +944,7 @@ code, pre, .mono {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.35rem;
-  min-height: 185px;
+  min-height: 175px;
   border-radius: 12px;
   border: 1px solid var(--indigo-border);
   background:
@@ -1196,33 +1254,95 @@ td.num {
   color: #e2e8f0;
 }
 
-/* Roadmap bullets */
+/* Benchmark image */
 
-.roadmap-list {
-  list-style: none;
-  padding: 0;
+.benchmark-figure {
   margin: 1rem 0 0;
-  display: grid;
-  gap: 0.6rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
-.roadmap-list li {
+.benchmark-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.benchmark-caption {
   display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  padding: 0.75rem 0.95rem;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 0.92rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
-.roadmap-bullet {
-  color: var(--emerald);
-  font-family: "JetBrains Mono", monospace;
-  font-weight: 700;
+/* Changelog timeline */
+
+.changelog-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.1rem 0 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.changelog-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+@media (min-width: 680px) {
+  .changelog-item {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 1.25rem;
+  }
+}
+
+.changelog-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   flex-shrink: 0;
+  min-width: 165px;
+}
+
+.changelog-version {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+}
+
+.changelog-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  color: var(--text-subtle);
+}
+
+.changelog-summary {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  line-height: 1.55;
 }
 
 .other-projects {

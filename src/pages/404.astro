@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — TerminalTN"
+  description="Page introuvable / Page not found"
+  lang="fr"
+  canonicalPath="/404/"
+>
+  <section class="notfound-wrap">
+    <div class="container">
+      <div class="notfound-card">
+        <div class="notfound-code">$ exit 404 · route_not_found</div>
+        <h1>Page introuvable</h1>
+        <p>
+          Cette route n’existe pas sur TerminalTN. This page could not be found.
+        </p>
+        <div class="notfound-actions">
+          <a href="/" class="btn btn-primary btn-sm">Accueil (FR)</a>
+          <a href="/en/" class="btn btn-secondary btn-sm">Home (EN)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

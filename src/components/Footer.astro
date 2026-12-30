@@ -1,0 +1,28 @@
+---
+import { I18N } from '../data/i18n';
+import { SITE, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = I18N[lang];
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>&gt;_ {SITE.name}</strong>
+      <span>{t.footer.tagline} · {t.footer.copyright}</span>
+    </div>
+
+    <div class="footer-links">
+      <a href={SITE.links.radartn} target="_blank" rel="noopener noreferrer">RadarTN</a>
+      <a href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={SITE.links.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href={SITE.links.fatouraHf} target="_blank" rel="noopener noreferrer">Hugging Face</a>
+      <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</footer>

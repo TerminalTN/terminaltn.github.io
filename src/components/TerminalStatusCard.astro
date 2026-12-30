@@ -1,0 +1,57 @@
+---
+import { I18N } from '../data/i18n';
+import { PROJECTS } from '../data/projects';
+import { localizePath, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = I18N[lang];
+---
+
+<aside class="terminal-card" aria-label="TerminalTN product status">
+  <div class="terminal-chrome">
+    <div class="terminal-dots" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <span class="terminal-title">~/terminaltn</span>
+  </div>
+  <div class="terminal-body">
+    <div class="terminal-prompt">
+      <span class="prompt-user">$</span>
+      <span>{t.hero.terminalCmd}</span>
+    </div>
+
+    <ul class="terminal-list">
+      {PROJECTS.map((project) => {
+        const loc = project.locales[lang];
+        const dotClass =
+          project.badgeTone === 'emerald'
+            ? 'dot-emerald'
+            : project.badgeTone === 'indigo'
+              ? 'dot-indigo'
+              : 'dot-amber';
+        return (
+          <li class="terminal-item">
+            <a href={localizePath(`/projects/${project.slug}/`, lang)}>
+              <span class="terminal-item-name">
+                <span class={`status-dot ${dotClass}`} aria-hidden="true"></span>
+                <span>{loc.title}</span>
+              </span>
+              <span class="terminal-item-meta">{loc.terminalMeta}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    <div class="terminal-footer">
+      <span>{t.hero.terminalFooterLeft}</span>
+      <span>{t.hero.terminalFooterRight}</span>
+    </div>
+  </div>
+</aside>

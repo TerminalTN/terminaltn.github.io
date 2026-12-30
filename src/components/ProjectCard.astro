@@ -1,0 +1,66 @@
+---
+import { I18N } from '../data/i18n';
+import type { ProjectData } from '../data/projects';
+import { localizePath, type Lang } from '../data/site';
+
+interface Props {
+  project: ProjectData;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = I18N[lang];
+const loc = project.locales[lang];
+const detailHref = localizePath(`/projects/${project.slug}/`, lang);
+const badgeClass =
+  project.badgeTone === 'emerald'
+    ? 'badge badge-emerald'
+    : project.badgeTone === 'indigo'
+      ? 'badge badge-indigo'
+      : 'badge badge-amber';
+---
+
+<article class="project-card">
+  <div class="project-card-top">
+    <span class={badgeClass}>
+      <span class="status-dot" aria-hidden="true"></span>
+      {loc.status}
+    </span>
+  </div>
+
+  <div>
+    <h3>
+      <a href={detailHref}>{loc.title}</a>
+    </h3>
+    <p class="project-card-tagline" style="margin-top: 0.45rem;">{loc.tagline}</p>
+  </div>
+
+  <div class="metric-chips">
+    {loc.cardMetrics.map((m) => (
+      <div class="metric-chip">
+        <span class="metric-chip-val">{m.value}</span>
+        <span class="metric-chip-lbl">{m.label}</span>
+      </div>
+    ))}
+  </div>
+
+  <div class="tag-row">
+    {project.tags.slice(0, 4).map((tag) => (
+      <span class="tag">{tag}</span>
+    ))}
+  </div>
+
+  <div class="project-card-actions">
+    <a href={detailHref} class="text-link">
+      {t.products.detailsLabel} <span aria-hidden="true">→</span>
+    </a>
+    <a
+      href={project.primaryExternalUrl}
+      class="text-link text-link-muted"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {loc.primaryLinkLabel} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>

@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TerminalStatusCard from './TerminalStatusCard.astro';
+import ProjectCard from './ProjectCard.astro';
+import { I18N } from '../data/i18n';
+import { PROJECTS } from '../data/projects';
+import { SITE, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = I18N[lang];
+---
+
+<BaseLayout title={t.metaTitle} description={t.metaDescription} lang={lang}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          {t.hero.eyebrow}
+        </div>
+        <h1 class="hero-title">
+          {t.hero.titlePrefix}<span class="accent-text">{t.hero.titleHighlight}</span>{t.hero.titleSuffix}
+        </h1>
+        <p class="hero-lead">{t.hero.lead}</p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            {t.hero.ctaPrimary} <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            href={SITE.links.youtube}
+            class="btn btn-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.hero.ctaSecondary} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <TerminalStatusCard lang={lang} />
+    </div>
+  </section>
+
+  <!-- Flagship Products -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">{t.products.kicker}</span>
+        <h2 class="section-title">{t.products.title}</h2>
+        <p class="section-desc">{t.products.description}</p>
+      </div>
+
+      <div class="projects-grid">
+        {PROJECTS.map((project) => (
+          <ProjectCard project={project} lang={lang} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Principles -->
+  <section id="approach" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">{t.approach.kicker}</span>
+        <h2 class="section-title">{t.approach.title}</h2>
+        <p class="section-desc">{t.approach.description}</p>
+      </div>
+
+      <div class="pillars-grid">
+        {t.approach.pillars.map((pillar) => (
+          <div class="pillar-card">
+            <span class="pillar-index">{pillar.index}</span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.description.replaceAll('`', '')}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- YouTube Spotlight -->
+  <section id="youtube" class="section">
+    <div class="container">
+      <div class="spotlight-card">
+        <div>
+          <span class="section-kicker">{t.youtube.kicker}</span>
+          <h2 class="section-title" style="margin-top: 0.45rem;">{t.youtube.title}</h2>
+          <p class="section-desc" style="margin-top: 0.65rem;">{t.youtube.description}</p>
+          <div class="hero-actions" style="margin-top: 1.4rem;">
+            <a
+              href={SITE.links.youtubeRagEp1}
+              class="btn btn-primary btn-sm"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.youtube.watchEpisode} <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={SITE.links.youtube}
+              class="btn btn-secondary btn-sm"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.youtube.watchChannel} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <a
+          href={SITE.links.youtubeRagEp1}
+          class="spotlight-preview"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="spotlight-play">▶ {t.youtube.episodeBadge}</span>
+          <div>
+            <div class="spotlight-preview-title">{t.youtube.episodeTitle}</div>
+            <div class="spotlight-preview-sub" style="margin-top: 0.5rem;">{t.youtube.episodeMeta}</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Connect -->
+  <section id="about" class="section section-alt">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 0;">
+        <span class="section-kicker">{t.about.kicker}</span>
+        <h2 class="section-title">{t.about.title}</h2>
+        <p class="section-desc">{t.about.description}</p>
+      </div>
+
+      <div class="connect-grid">
+        {t.about.cards.map((card) => (
+          <a
+            href={SITE.links[card.hrefKey]}
+            class="connect-card"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <span class="connect-label">{card.label}</span>
+              <span class="connect-handle">{card.handle}</span>
+            </div>
+            <span class="text-link-muted" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

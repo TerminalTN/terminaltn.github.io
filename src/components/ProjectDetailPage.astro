@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CodeBlock from './CodeBlock.astro';
+import { I18N } from '../data/i18n';
+import { PROJECTS, type ProjectData } from '../data/projects';
+import { localizePath, type Lang } from '../data/site';
+
+interface Props {
+  project: ProjectData;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = I18N[lang];
+const loc = project.locales[lang];
+const homeHref = localizePath('/', lang);
+const badgeClass =
+  project.badgeTone === 'emerald'
+    ? 'badge badge-emerald'
+    : project.badgeTone === 'indigo'
+      ? 'badge badge-indigo'
+      : 'badge badge-amber';
+const others = PROJECTS.filter((p) => p.slug !== project.slug);
+const cleanBackticks = (str: string) => str.replaceAll('`', '');
+---
+
+<BaseLayout
+  title={`${loc.title} — TerminalTN`}
+  description={loc.tagline}
+  lang={lang}
+>
+  <section class="detail-hero">
+    <div class="container">
+      <a href={`${homeHref}#projects`} class="breadcrumb">
+        <span aria-hidden="true">←</span> {t.detail.backHome}
+      </a>
+
+      <div class="project-card-top" style="justify-content: flex-start; flex-wrap: wrap;">
+        <span class={badgeClass}>
+          <span class="status-dot" aria-hidden="true"></span>
+          {loc.status}
+        </span>
+        {project.tags.map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+
+      <h1 class="detail-title">{loc.title}</h1>
+      <p class="detail-summary">{cleanBackticks(loc.summary)}</p>
+
+      <div class="hero-actions">
+        {loc.ctas.map((cta) => (
+          <a
+            href={cta.href}
+            class={`btn ${cta.variant === 'primary' ? 'btn-primary' : 'btn-secondary'}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {cta.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="detail-stats">
+        {loc.detailStats.map((stat) => (
+          <div class="detail-stat">
+            <span class="detail-stat-val">{stat.value}</span>
+            <span class="detail-stat-lbl">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="detail-block">
+      <h2>{t.detail.overviewTitle}</h2>
+      <p class="detail-prose">{cleanBackticks(loc.overview)}</p>
+
+      {loc.callout && (
+        <div class="callout" role="note">
+          <span class="callout-title">{loc.callout.title}</span>
+          <p>{loc.callout.body}</p>
+        </div>
+      )}
+    </section>
+
+    <section class="detail-block">
+      <h2>{t.detail.featuresTitle}</h2>
+      <div class="features-grid">
+        {loc.features.map((feat) => (
+          <article class="feature-item">
+            <h3>{cleanBackticks(feat.title)}</h3>
+            <p>{cleanBackticks(feat.description)}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {loc.benchmarks && (
+      <section class="detail-block">
+        <h2>{t.detail.benchmarksTitle}</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                {loc.benchmarks.headers.map((header) => (
+                  <th>{header}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {loc.benchmarks.rows.map((row) => (
+                <tr>
+                  {row.map((cell, idx) => (
+                    <td class={idx > 0 ? 'num' : undefined}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="detail-prose" style="margin-top: 0.7rem; font-size: 0.84rem;">
+          {cleanBackticks(t.detail.benchmarksNote)}
+        </p>
+      </section>
+    )}
+
+    {loc.quickstart && (
+      <section class="detail-block">
+        <h2>{t.detail.quickstartTitle}</h2>
+        <CodeBlock
+          label={loc.quickstart.label}
+          code={loc.quickstart.code}
+          copyLabel={t.detail.copy}
+          copiedLabel={t.detail.copied}
+        />
+      </section>
+    )}
+
+    <section class="detail-block">
+      <h2>{t.detail.roadmapTitle}</h2>
+      <ul class="roadmap-list">
+        {loc.roadmap.map((item) => (
+          <li>
+            <span class="roadmap-bullet" aria-hidden="true">→</span>
+            <span>{cleanBackticks(item)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="detail-block">
+      <h2>{t.detail.otherTitle}</h2>
+      <div class="other-projects">
+        {others.map((other) => (
+          <a href={localizePath(`/projects/${other.slug}/`, lang)} class="mini-link-card">
+            <div>
+              <strong>{other.locales[lang].title}</strong>
+              <span>{other.locales[lang].tagline}</span>
+            </div>
+            <span aria-hidden="true" class="text-link">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

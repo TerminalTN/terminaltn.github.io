@@ -1,0 +1,46 @@
+---
+interface Props {
+  label: string;
+  code: string;
+  copyLabel: string;
+  copiedLabel: string;
+}
+
+const { label, code, copyLabel, copiedLabel } = Astro.props;
+---
+
+<div class="code-block">
+  <div class="code-head">
+    <span>{label}</span>
+    <button
+      type="button"
+      class="copy-btn"
+      data-copy-btn
+      data-copy-text={code}
+      data-label-default={copyLabel}
+      data-label-copied={copiedLabel}
+    >
+      {copyLabel}
+    </button>
+  </div>
+  <pre><code>{code}</code></pre>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-btn]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyText ?? '';
+      const defLabel = btn.dataset.labelDefault ?? 'Copy';
+      const copiedLabel = btn.dataset.labelCopied ?? 'Copied';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = copiedLabel;
+        setTimeout(() => {
+          btn.textContent = defLabel;
+        }, 1800);
+      } catch {
+        // fallback ignored
+      }
+    });
+  });
+</script>

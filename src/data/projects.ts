@@ -73,19 +73,19 @@ export const PROJECTS: ProjectData[] = [
       fr: {
         title: 'RadarTN',
         status: 'En ligne',
-        terminalMeta: 'live · 08:00 Tunis',
+        terminalMeta: 'live · 08:00 & 15:00 Tunis',
         tagline:
           'Veille quotidienne gratuite des Stages PFE, Stages d’été, CIVP et Jobs Junior (0–2 ans) partout en Tunisie.',
         summary:
-          'RadarTN rassemble chaque matin les nouvelles opportunités de stages et postes juniors dans les 24 gouvernorats tunisiens, avec recherche instantanée, filtres partageables et suivi local sans compte.',
+          'RadarTN rassemble deux fois par jour (08h et 15h) les nouvelles opportunités de stages et postes juniors dans les 24 gouvernorats tunisiens, avec recherche instantanée, filtres partageables et suivi local sans compte.',
         overview:
           'Les jeunes diplômés et étudiants tunisiens perdent du temps à consulter des offres dispersées et parfois mal ciblées. RadarTN centralise les opportunités pertinentes pour les profils 0–2 ans et les publie sur une interface statique ultra-rapide hébergée sur Cloudflare Pages.',
         cardMetrics: [
           { value: '24', label: 'gouvernorats + Remote' },
-          { value: '08:00', label: 'MAJ quotidienne' },
+          { value: '08h & 15h', label: 'MAJ quotidiennes' },
         ],
         detailStats: [
-          { value: '08:00', label: 'mise à jour quotidienne (Tunis)' },
+          { value: '08h & 15h', label: 'mises à jour quotidiennes (Tunis)' },
           { value: '24', label: 'gouvernorats + Remote' },
           { value: '0–2 ans', label: 'PFE, Été, CIVP & Juniors' },
           { value: '0 DT', label: 'gratuit et sans compte' },
@@ -116,7 +116,7 @@ export const PROJECTS: ProjectData[] = [
           {
             version: 'v1.0.2',
             date: '2026-12-29',
-            summary: 'Automatisation quotidienne chaque matin à 08h00 (heure de Tunis).',
+            summary: 'Automatisation quotidienne deux fois par jour à 08h00 et 15h00 (heure de Tunis).',
           },
           {
             version: 'v1.0.1',
@@ -139,19 +139,19 @@ export const PROJECTS: ProjectData[] = [
       en: {
         title: 'RadarTN',
         status: 'Live',
-        terminalMeta: 'live · 08:00 Tunis',
+        terminalMeta: 'live · 08:00 & 15:00 Tunis',
         tagline:
           'Free daily watch for PFE internships, summer internships, CIVP, and junior roles (0–2 yrs) across Tunisia.',
         summary:
-          'RadarTN gathers fresh internship and junior opportunities every morning across all 24 Tunisian governorates, with instant search, shareable filter URLs, and account-free local tracking.',
+          'RadarTN gathers fresh internship and junior opportunities twice daily (08:00 & 15:00) across all 24 Tunisian governorates, with instant search, shareable filter URLs, and account-free local tracking.',
         overview:
           'Students and junior graduates in Tunisia lose time checking scattered job listings that are often hard to filter by level. RadarTN brings relevant 0–2 year opportunities together on a fast static web app hosted on Cloudflare Pages.',
         cardMetrics: [
           { value: '24', label: 'governorates + Remote' },
-          { value: '08:00', label: 'daily refresh' },
+          { value: '08:00 & 15:00', label: 'daily refreshes' },
         ],
         detailStats: [
-          { value: '08:00', label: 'daily refresh (Tunis)' },
+          { value: '08:00 & 15:00', label: 'daily refreshes (Tunis)' },
           { value: '24', label: 'governorates + Remote' },
           { value: '0–2 yrs', label: 'PFE, Summer, CIVP & Juniors' },
           { value: 'Free', label: 'no account required' },
@@ -182,7 +182,7 @@ export const PROJECTS: ProjectData[] = [
           {
             version: 'v1.0.2',
             date: '2026-12-29',
-            summary: 'Automated daily refresh every morning at 08:00 (Tunis time).',
+            summary: 'Automated twice-daily refresh at 08:00 and 15:00 (Tunis time).',
           },
           {
             version: 'v1.0.1',
